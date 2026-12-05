@@ -1,71 +1,10 @@
-# `tidyfiles`
-
-> A Python program that automatically organizes files based on their file extensions.
-
-## Features
-
-* Organizes files based on their extensions
-* Automatically handles duplicate filenames
-* Features an entry-level GUI
-
-> [!WARNING]
-> This program should not be used as a primary solution for organizing files.
->
-> Consider using a well-known and actively maintained file organizer instead.
-
-## Installation
-
-### Requirements
-
-* Python 3.10+
+# `tidyfiles` *Dev Branch
 
 > [!NOTE]
-> `tidyfiles` mostly uses the Python standard library, so there are very few external dependencies.
-
-### Steps
-
-* Clone the repository:
-
-```bash
-git clone https://github.com/MMDAM2/tidyfiles.git
-cd tidyfiles
-```
-
-* Install the project:
-
-```bash
-python -m pip install .
-```
-
-* Run the program:
-
-```bash
-tidyfiles
-```
-
-## Running from source
-
-You can run TidyFiles directly from the repository without installing it.
-
-### Linux / macOS
-
-```bash
-PYTHONPATH=src python3 -m tidyfiles
-```
-
-### Windows Command Prompt
-
-```cmd
-set PYTHONPATH=src
-python -m tidyfiles
-```
-
-### Windows PowerShell
-
-```powershell
-$env:PYTHONPATH = "src"
-python -m tidyfiles
-```
+> in This Branch (Dev) There are Changes That may not be True
+>
+> Please use Release or preRelease or use main branch!
+>
 
 ## File Structure
 
@@ -76,14 +15,30 @@ python -m tidyfiles
   -> workflows
     -> github-yml.yml
 
+-> .idea
+  -> inspectionProfiles
+    -> profiles_settings.xml
+  -> .gitignore
+  -> file-organizer.iml
+  -> modules.xml
+  -> vcs.xml
+
+-> packaging
+  -> windows_entry.py
+
 -> src
   -> tidyfiles
-    -> README.md
     -> __init__.py
     -> __main__.py
-    -> organizer.py
+    -> .gitignore
     -> categories.py
-    -> metadata.py
+    -> Dry_Run_Window.py
+    -> dry_run.py
+    -> Main_Window.py
+    -> Main.ico
+    -> metdata.py
+    -> organizer.py
+    -> README.md
 
 -> tests
   -> test_organizer.py
@@ -91,9 +46,9 @@ python -m tidyfiles
 -> .gitignore
 -> .prettierrc
 -> .python-version
--> uv.lock
--> README.md
 -> pyproject.toml
+-> README.md
+-> uv.lock
 ```
 
 ## Notes

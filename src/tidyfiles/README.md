@@ -1,12 +1,19 @@
-# Source Files
+# Source Files *Dev Branch
 
 ## File structure
 
 ```none
 -> __init__.py
--> main.py
--> organizer.py
+-> __main__.py
+-> .gitignore
 -> categories.py
+-> Dry_Run_Window.py
+-> dry_run.py
+-> Main_Window.py
+-> Main.ico
+-> metdata.py
+-> organizer.py
+-> README.md
 ```
 
 ## PR Requirements

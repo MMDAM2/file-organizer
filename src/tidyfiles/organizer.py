@@ -5,10 +5,9 @@ import shutil  # For moving the file
 from dataclasses import dataclass
 from pathlib import Path  # `os.path` is stupid, let's use pathlib instead
 
+from categories import EXTENSIONS
+from metadata import METADATA_FILE, add_category, create_metadata, get_categories
 from platformdirs import user_log_dir
-
-from .categories import EXTENSIONS
-from .metadata import METADATA_FILE, add_category, create_metadata, get_categories
 
 
 @dataclass
