@@ -3,6 +3,7 @@
 import logging
 import shutil  # For moving the file
 from dataclasses import dataclass
+from logging.handlers import RotatingFileHandler
 from pathlib import Path  # `os.path` is stupid, let's use pathlib instead
 
 from categories import EXTENSIONS
@@ -24,16 +25,27 @@ class OrganizeResult:
 log_path: Path = Path(user_log_dir("TidyFiles"))
 log_path.mkdir(parents=True, exist_ok=True)
 
-# Logging configuration
-logging.basicConfig(
-    filename=log_path / "organizer.log",
-    level=logging.DEBUG,
-    format="%(levelname)s: %(message)s",
+handler = RotatingFileHandler(
+    filename=log_path / "TidyFiles.log",
+    maxBytes=4096000,
+    backupCount=3,
+    encoding="utf-8"
 )
+
+handler.setLevel(logging.DEBUG)
+
+formatter = logging.Formatter(
+    fmt="%(asctime)s | filename : %(filename)s | %(levelname)s: %(message)s",
+    datefmt="%H-%M-%S"
+)
+handler.setFormatter(formatter)
 
 # Get a log file with this file's own name
 logger: logging.Logger = logging.getLogger(name=__name__)
+logger.setLevel(logging.DEBUG)
 
+logger.addHandler(handler)
+logger.propagate = False
 
 def find_files(path: Path, recurse: bool = False) -> list[tuple[Path, Path]]:
     """Find all organizable files in `path` paired with their destination folder.

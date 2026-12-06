@@ -1,24 +1,12 @@
-import logging
 import sys
 from pathlib import Path
 
 import Main_Window
 from dry_run import starter as dry_run_starter
-from organizer import organizer, preview
-from platformdirs import user_log_dir
+from organizer import logger, organizer, preview
 from PyQt6 import QtGui
 from PyQt6.QtWidgets import QApplication, QFileDialog, QMainWindow, QMessageBox
 
-log_path: Path = Path(user_log_dir("TidyFiles"))
-log_path.mkdir(parents=True, exist_ok=True)
-
-logging.basicConfig(
-    filename=log_path / "main.log", # %LocalAppdata%\TidyFile\Tidyfile\Logs\main.log
-    level=logging.DEBUG,  # Severity is DEBUG
-    format="%(levelname)s: %(message)s",  # This is enough for information
-)
-
-logger: logging.Logger = logging.getLogger(name=__name__)
 
 class App(QMainWindow):
     def __init__(self) -> None:

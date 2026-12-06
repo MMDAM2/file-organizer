@@ -1,7 +1,9 @@
 
+import sys
 from pathlib import Path
 
 import Dry_Run_Window
+from PyQt6 import QtGui
 from PyQt6.QtCore import Qt
 from PyQt6.QtWidgets import (
     QDialog,
@@ -20,7 +22,6 @@ def starter(operation, organizer_function, path, logger):
 
     Main(lop, organizer_function, path, logger).exec()
 
-
 class Main(QDialog):
     def __init__(self, operation, organizer_function, path, logger):
         super().__init__()
@@ -33,7 +34,14 @@ class Main(QDialog):
         # Load UI
         self.ui = Dry_Run_Window.Ui_Dialog()
         self.ui.setupUi(self)
-        
+
+        # Load Icon
+        if getattr(sys, 'frozen', False):
+            base_dir = Path(sys.executable).parent
+        else:
+            base_dir = Path(__file__).resolve().parent
+        icon_path = base_dir / 'Main.ico'
+        self.setWindowIcon(QtGui.QIcon(str(icon_path)))
 
         # =====================================
         # Setting of ScrollArea
