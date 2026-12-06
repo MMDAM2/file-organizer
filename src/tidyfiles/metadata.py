@@ -13,9 +13,9 @@ CREATED_BY: Final[str] = "tidyfiles"
 def create_metadata(folder: Path) -> None:
     """Create the metadata file if it does not already exist."""
 
-    metadata: dict[str, str | float | list[str]] = {
+    metadata: dict[str, str | list[str]] = {
         "created_by": CREATED_BY,
-        "version": 1.1,
+        "version": "1.0.2",
         "categories": [],
     }
 

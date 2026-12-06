@@ -27,7 +27,7 @@ log_path.mkdir(parents=True, exist_ok=True)
 
 handler = RotatingFileHandler(
     filename=log_path / "TidyFiles.log",
-    maxBytes=4096000,
+    maxBytes=40960,
     backupCount=3,
     encoding="utf-8"
 )
