@@ -97,9 +97,11 @@ python -m tidyfiles
     -> ui
       -> dryRunWindow.py
       -> mainWindow.py
+    -> __init__.py
     -> __main__.py
     -> .gitignore
     -> categories.py
+    -> dialogs.py
     -> dry_run.py
     -> Main.ico
     -> metdata.py
