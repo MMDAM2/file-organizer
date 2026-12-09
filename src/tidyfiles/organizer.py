@@ -6,9 +6,10 @@ from dataclasses import dataclass
 from logging.handlers import RotatingFileHandler
 from pathlib import Path  # `os.path` is stupid, let's use pathlib instead
 
-from categories import EXTENSIONS
-from metadata import METADATA_FILE, add_category, create_metadata, get_categories
 from platformdirs import user_log_dir
+
+from tidyfiles.categories import EXTENSIONS
+from tidyfiles.metadata import METADATA_FILE, add_category, create_metadata, get_categories
 
 
 @dataclass
@@ -26,17 +27,13 @@ log_path: Path = Path(user_log_dir("TidyFiles"))
 log_path.mkdir(parents=True, exist_ok=True)
 
 handler = RotatingFileHandler(
-    filename=log_path / "TidyFiles.log",
-    maxBytes=40960,
-    backupCount=3,
-    encoding="utf-8"
+    filename=log_path / "TidyFiles.log", maxBytes=40960, backupCount=3, encoding="utf-8"
 )
 
 handler.setLevel(logging.DEBUG)
 
 formatter = logging.Formatter(
-    fmt="%(asctime)s | filename : %(filename)s | %(levelname)s: %(message)s",
-    datefmt="%H-%M-%S"
+    fmt="%(asctime)s | filename : %(filename)s | %(levelname)s: %(message)s", datefmt="%H-%M-%S"
 )
 handler.setFormatter(formatter)
 
@@ -46,6 +43,7 @@ logger.setLevel(logging.DEBUG)
 
 logger.addHandler(handler)
 logger.propagate = False
+
 
 def find_files(path: Path, recurse: bool = False) -> list[tuple[Path, Path]]:
     """Find all organizable files in `path` paired with their destination folder.

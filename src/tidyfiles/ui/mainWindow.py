@@ -1,4 +1,4 @@
-""" Form implementation generated from reading ui file 'Main_Window.ui' """  # noqa: N999
+"""Form implementation generated from reading ui file 'Main_Window.ui'"""
 #
 # Created by: PyQt6 UI code generator 6.11.0
 #
@@ -8,7 +8,7 @@
 from PyQt6 import QtCore, QtGui, QtWidgets
 
 
-class Ui_MainWindow:
+class UIMainWindow:
     def setupUi(self, MainWindow):
         MainWindow.setObjectName("MainWindow")
         MainWindow.resize(440, 190)
@@ -46,10 +46,14 @@ class Ui_MainWindow:
         self.dryRunCheckBox.setChecked(False)
         self.dryRunCheckBox.setObjectName("dryRunCheckBox")
         self.mainLayout.addWidget(self.dryRunCheckBox)
-        spacerItem = QtWidgets.QSpacerItem(20, 0, QtWidgets.QSizePolicy.Policy.Minimum, QtWidgets.QSizePolicy.Policy.Fixed)
+        spacerItem = QtWidgets.QSpacerItem(
+            20, 0, QtWidgets.QSizePolicy.Policy.Minimum, QtWidgets.QSizePolicy.Policy.Fixed
+        )
         self.mainLayout.addItem(spacerItem)
         self.organizeButton = QtWidgets.QPushButton(parent=self.centralwidget)
-        sizePolicy = QtWidgets.QSizePolicy(QtWidgets.QSizePolicy.Policy.Preferred, QtWidgets.QSizePolicy.Policy.Expanding)
+        sizePolicy = QtWidgets.QSizePolicy(
+            QtWidgets.QSizePolicy.Policy.Preferred, QtWidgets.QSizePolicy.Policy.Expanding
+        )
         sizePolicy.setHorizontalStretch(0)
         sizePolicy.setVerticalStretch(0)
         sizePolicy.setHeightForWidth(self.organizeButton.sizePolicy().hasHeightForWidth())
@@ -75,7 +79,9 @@ class Ui_MainWindow:
         _translate = QtCore.QCoreApplication.translate
         MainWindow.setWindowTitle(_translate("MainWindow", "TidyFiles"))
         self.pathLabel.setText(_translate("MainWindow", "Folder:"))
-        self.pathInput.setPlaceholderText(_translate("MainWindow", "Select a folder to organize..."))
+        self.pathInput.setPlaceholderText(
+            _translate("MainWindow", "Select a folder to organize...")
+        )
         self.browseButton.setText(_translate("MainWindow", "Browse..."))
         self.dryRunCheckBox.setText(_translate("MainWindow", "Preview changes before organizing"))
         self.organizeButton.setText(_translate("MainWindow", "Organize Folder"))
@@ -85,9 +91,10 @@ class Ui_MainWindow:
 
 if __name__ == "__main__":
     import sys
+
     app = QtWidgets.QApplication(sys.argv)
     MainWindow = QtWidgets.QMainWindow()
-    ui = Ui_MainWindow()
+    ui = UIMainWindow()
     ui.setupUi(MainWindow)
     MainWindow.show()
     sys.exit(app.exec())
