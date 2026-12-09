@@ -5,6 +5,7 @@ import pytest
 from tidyfiles.metadata import (
     CREATED_BY,
     METADATA_FILE,
+    VERSION,
     add_category,
     create_metadata,
     get_categories,
@@ -387,7 +388,7 @@ def test_create_metadata(tmp_path):
     metadata = read_metadata(tmp_path)
 
     assert metadata["created_by"] == CREATED_BY
-    assert metadata["version"] == "1.1"
+    assert metadata["version"] == VERSION
     assert metadata["categories"] == []
     assert (tmp_path / METADATA_FILE).is_file()
 

@@ -1,5 +1,10 @@
+"""Preview dialog for tidyfiles: show planned file moves before committing."""
+
+import logging
 import sys
+from collections.abc import Callable, Iterable
 from pathlib import Path
+from typing import Protocol
 
 from PyQt6 import QtGui
 from PyQt6.QtCore import Qt
@@ -12,22 +17,50 @@ from PyQt6.QtWidgets import (
 )
 
 import tidyfiles.ui.dryRunWindow
+from tidyfiles.dialogs import show_filesystem_error
 
 
-def starter(operation, organizer_function, path, logger):
-    lop = []
+class OrganizeResult(Protocol):
+    """Shape of the result object returned by the organizer function."""
+
+    success: bool
+    total: int
+    moved: int
+    failed: int
+
+
+OrganizerFunction = Callable[[Path], OrganizeResult]
+
+
+def starter(
+    operation: list[tuple[str, Path]],
+    organizer_function: OrganizerFunction,
+    path: str,
+    logger: logging.Logger,
+) -> None:
+    """Open the dry-run preview dialog for the given planned operations."""
+    preview_lines: list[str] = []
 
     for name, dest in operation:
-        lop.append(f"{name} -> {dest}")
+        preview_lines.append(f"{name} -> {dest}")
 
-    Main(lop, organizer_function, path, logger).exec()
+    Main(preview_lines, organizer_function, path, logger).exec()
 
 
-class Main(QDialog):
-    def __init__(self, operation, organizer_function, path, logger):
+class Main(QDialog):  # pylint: disable=too-few-public-methods
+    """Preview dialog showing planned file moves before committing."""
+
+    def __init__(
+        self,
+        operation: Iterable[str],
+        organizer_function: OrganizerFunction,
+        path: str,
+        logger: logging.Logger,
+    ) -> None:
+        """Build the dialog UI and populate it with the preview lines."""
         super().__init__()
 
-        # Set Varibales
+        # Set Variables
         self.core_function = organizer_function
         self.global_path = path
         self.log = logger
@@ -49,12 +82,8 @@ class Main(QDialog):
         # =====================================
 
         self.ui.scrollArea.setWidgetResizable(True)
-
         self.ui.scrollArea.setVerticalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAsNeeded)
-
         self.ui.scrollArea.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
-
-        # Connect Widget to ScrollArea
         self.ui.scrollArea.setWidget(self.ui.scrollAreaWidgetContents)
 
         # =====================================
@@ -62,7 +91,6 @@ class Main(QDialog):
         # =====================================
 
         self.ui.verticalLayout.setSizeConstraint(QLayout.SizeConstraint.SetMinimumSize)
-
         self.ui.verticalLayout.setAlignment(Qt.AlignmentFlag.AlignTop)
 
         # =====================================
@@ -76,45 +104,26 @@ class Main(QDialog):
         # Show Items
         # =====================================
 
-        for file in operation:
-            label = QLabel(file)
-
-            # Break Width for Long Texts
+        for line in operation:
+            label = QLabel(line)
             label.setWordWrap(True)
-
             label.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Preferred)
-
-            # Start Text of Up and Left
             label.setAlignment(Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignTop)
-
-            # Add to Layout
             self.ui.verticalLayout.addWidget(label)
 
-    # =====================================
-    # Core
-    # =====================================
-
-    def core(self):
-
-        # Check Entered Path
+    def core(self) -> None:
+        """Run the organizer and report the outcome to the user."""
         if not self.global_path:
             QMessageBox.warning(self, "Warning", "Please Enter a Correct Path or Folder!")
             return
 
-        # Convert str to Path
         raw_path = Path(self.global_path)
 
         try:
             result = self.core_function(raw_path)
-
         except OSError as error:
             self.log.exception("Filesystem error while organizing %s", raw_path)
-
-            QMessageBox.critical(
-                self,
-                "Filesystem error",
-                f"Could not access or modify the selected directory.\n\n{error}",
-            )
+            show_filesystem_error(self, error)
             return
 
         # =====================================
@@ -131,11 +140,11 @@ Total files: {result.total}
 Moved files: {result.moved}""",
             )
             self.close()
-
-            self.log.info(f"""operation succesfully!
-            Total files: {result.total}
-            Moved files: {result.moved}""")
-
+            self.log.info(
+                "Operation successful! Total files: %d, Moved files: %d",
+                result.total,
+                result.moved,
+            )
         else:
             QMessageBox.critical(
                 self,
@@ -146,5 +155,5 @@ Unmoved/Failed files: {result.failed}
 Total files: {result.total}
 Moved files: {result.moved}""",
             )
-            self.log.error("operation failed!")
+            self.log.error("Operation failed!")
             self.close()

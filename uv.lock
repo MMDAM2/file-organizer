@@ -308,7 +308,7 @@ wheels = [
 
 [[package]]
 name = "tidyfiles"
-version = "1.2.0"
+version = "1.2.0+f306e0e9"
 source = { editable = "." }
 dependencies = [
     { name = "platformdirs" },
