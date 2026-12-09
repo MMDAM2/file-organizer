@@ -47,7 +47,10 @@ logger: logging.Logger = logging.getLogger(name=__name__)
 
 def browse() -> None:
     """Open a file browser"""
-    path: str = filedialog.askdirectory(title="Select a folder", parent=window)
+    path: str | tuple[()] = filedialog.askdirectory(title="Select a folder", parent=window)
+    if isinstance(path, tuple[()]):
+        messagebox.showwarning(title="Warning", message="No given directory", icon="question")
+        show_get.config(text="Empty", fg="white", bg="gray")
 
     # Check if there was a path provided
     if path == "":
@@ -55,7 +58,7 @@ def browse() -> None:
         show_get.config(text="Empty", fg="white", bg="gray")
 
     # Put the given path inside an `Entry`
-    txt1.insert(index=0, string=path)
+    txt1.insert(index=0, string=str(path))
 
 
 def show_preview(op_preview: list[tuple[str, Path]]) -> None:
