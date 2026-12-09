@@ -1,3 +1,4 @@
+#!/usr/bin/env python3
 """Main application window for the tidyfiles GUI."""
 
 import sys
