@@ -20,7 +20,7 @@ import tidyfiles.ui.dryRunWindow
 from tidyfiles.dialogs import show_filesystem_error
 
 
-class OrganizeResult(Protocol):
+class OrganizeResult(Protocol):  # pylint: disable=too-few-public-methods
     """Shape of the result object returned by the organizer function."""
 
     success: bool
