@@ -9,14 +9,16 @@
 from PyQt6 import QtCore, QtGui, QtWidgets
 
 
-class Ui_Dialog(object):
+class UIDialog:
     def setupUi(self, Dialog):
         Dialog.setObjectName("Dialog")
         Dialog.resize(600, 400)
         Dialog.setMinimumSize(QtCore.QSize(600, 400))
         Dialog.setMaximumSize(QtCore.QSize(600, 400))
         icon = QtGui.QIcon()
-        icon.addPixmap(QtGui.QPixmap("images (2).ico"), QtGui.QIcon.Mode.Normal, QtGui.QIcon.State.Off)
+        icon.addPixmap(
+            QtGui.QPixmap("images (2).ico"), QtGui.QIcon.Mode.Normal, QtGui.QIcon.State.Off
+        )
         Dialog.setWindowIcon(icon)
         self.scrollArea = QtWidgets.QScrollArea(parent=Dialog)
         self.scrollArea.setGeometry(QtCore.QRect(0, 73, 600, 325))
@@ -61,9 +63,10 @@ class Ui_Dialog(object):
 
 if __name__ == "__main__":
     import sys
+
     app = QtWidgets.QApplication(sys.argv)
     Dialog = QtWidgets.QDialog()
-    ui = Ui_Dialog()
+    ui = UIDialog()
     ui.setupUi(Dialog)
     Dialog.show()
     sys.exit(app.exec())

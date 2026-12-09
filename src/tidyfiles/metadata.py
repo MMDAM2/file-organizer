@@ -8,6 +8,7 @@ from typing import Final
 
 METADATA_FILE: Final[str] = ".tidyfiles"
 CREATED_BY: Final[str] = "tidyfiles"
+VERSION: Final[str] = "1.1"
 
 
 def create_metadata(folder: Path) -> None:
@@ -15,7 +16,7 @@ def create_metadata(folder: Path) -> None:
 
     metadata: dict[str, str | list[str]] = {
         "created_by": CREATED_BY,
-        "version": "1.0.2",
+        "version": VERSION,
         "categories": [],
     }
 

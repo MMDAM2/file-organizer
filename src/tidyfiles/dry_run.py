@@ -1,8 +1,6 @@
-
 import sys
 from pathlib import Path
 
-import Dry_Run_Window
 from PyQt6 import QtGui
 from PyQt6.QtCore import Qt
 from PyQt6.QtWidgets import (
@@ -13,6 +11,8 @@ from PyQt6.QtWidgets import (
     QSizePolicy,
 )
 
+import tidyfiles.ui.dryRunWindow
+
 
 def starter(operation, organizer_function, path, logger):
     lop = []
@@ -21,6 +21,7 @@ def starter(operation, organizer_function, path, logger):
         lop.append(f"{name} -> {dest}")
 
     Main(lop, organizer_function, path, logger).exec()
+
 
 class Main(QDialog):
     def __init__(self, operation, organizer_function, path, logger):
@@ -32,15 +33,15 @@ class Main(QDialog):
         self.log = logger
 
         # Load UI
-        self.ui = Dry_Run_Window.Ui_Dialog()
+        self.ui = tidyfiles.ui.dryRunWindow.UIDialog()
         self.ui.setupUi(self)
 
         # Load Icon
-        if getattr(sys, 'frozen', False):
+        if getattr(sys, "frozen", False):
             base_dir = Path(sys.executable).parent
         else:
             base_dir = Path(__file__).resolve().parent
-        icon_path = base_dir / 'Main.ico'
+        icon_path = base_dir / "Main.ico"
         self.setWindowIcon(QtGui.QIcon(str(icon_path)))
 
         # =====================================
@@ -49,30 +50,20 @@ class Main(QDialog):
 
         self.ui.scrollArea.setWidgetResizable(True)
 
-        self.ui.scrollArea.setVerticalScrollBarPolicy(
-            Qt.ScrollBarPolicy.ScrollBarAsNeeded
-        )
+        self.ui.scrollArea.setVerticalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAsNeeded)
 
-        self.ui.scrollArea.setHorizontalScrollBarPolicy(
-            Qt.ScrollBarPolicy.ScrollBarAlwaysOff
-        )
+        self.ui.scrollArea.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
 
         # Connect Widget to ScrollArea
-        self.ui.scrollArea.setWidget(
-            self.ui.scrollAreaWidgetContents
-        )
+        self.ui.scrollArea.setWidget(self.ui.scrollAreaWidgetContents)
 
         # =====================================
         # Setting Layout
         # =====================================
 
-        self.ui.verticalLayout.setSizeConstraint(
-            QLayout.SizeConstraint.SetMinimumSize
-        )
+        self.ui.verticalLayout.setSizeConstraint(QLayout.SizeConstraint.SetMinimumSize)
 
-        self.ui.verticalLayout.setAlignment(
-            Qt.AlignmentFlag.AlignTop
-        )
+        self.ui.verticalLayout.setAlignment(Qt.AlignmentFlag.AlignTop)
 
         # =====================================
         # Buttons
@@ -91,16 +82,10 @@ class Main(QDialog):
             # Break Width for Long Texts
             label.setWordWrap(True)
 
-            label.setSizePolicy(
-                QSizePolicy.Policy.Expanding,
-                QSizePolicy.Policy.Preferred
-            )
+            label.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Preferred)
 
             # Start Text of Up and Left
-            label.setAlignment(
-                Qt.AlignmentFlag.AlignLeft |
-                Qt.AlignmentFlag.AlignTop
-            )
+            label.setAlignment(Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignTop)
 
             # Add to Layout
             self.ui.verticalLayout.addWidget(label)
@@ -113,11 +98,7 @@ class Main(QDialog):
 
         # Check Entered Path
         if not self.global_path:
-            QMessageBox.warning(
-                self,
-                "Warning",
-                "Please Enter a Correct Path or Folder!"
-            )
+            QMessageBox.warning(self, "Warning", "Please Enter a Correct Path or Folder!")
             return
 
         # Convert str to Path
@@ -127,15 +108,12 @@ class Main(QDialog):
             result = self.core_function(raw_path)
 
         except OSError as error:
-            self.log.exception(
-                "Filesystem error while organizing %s",
-                raw_path
-            )
+            self.log.exception("Filesystem error while organizing %s", raw_path)
 
             QMessageBox.critical(
                 self,
                 "Filesystem error",
-                f"Could not access or modify the selected directory.\n\n{error}"
+                f"Could not access or modify the selected directory.\n\n{error}",
             )
             return
 
@@ -150,14 +128,13 @@ class Main(QDialog):
                 f"""Operation completed successfully
 
 Total files: {result.total}
-Moved files: {result.moved}"""
+Moved files: {result.moved}""",
             )
             self.close()
 
             self.log.info(f"""operation succesfully!
             Total files: {result.total}
-            Moved files: {result.moved}"""
-            )
+            Moved files: {result.moved}""")
 
         else:
             QMessageBox.critical(
@@ -167,7 +144,7 @@ Moved files: {result.moved}"""
 
 Unmoved/Failed files: {result.failed}
 Total files: {result.total}
-Moved files: {result.moved}"""
+Moved files: {result.moved}""",
             )
             self.log.error("operation failed!")
             self.close()

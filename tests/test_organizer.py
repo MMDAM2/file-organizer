@@ -387,7 +387,7 @@ def test_create_metadata(tmp_path):
     metadata = read_metadata(tmp_path)
 
     assert metadata["created_by"] == CREATED_BY
-    assert metadata["version"] == 1.1
+    assert metadata["version"] == "1.1"
     assert metadata["categories"] == []
     assert (tmp_path / METADATA_FILE).is_file()
 
