@@ -8,7 +8,7 @@ from typing import Final
 
 METADATA_FILE: Final[str] = ".tidyfiles"
 CREATED_BY: Final[str] = "tidyfiles"
-VERSION: Final[str] = "1.1"
+VERSION: Final[str] = "1.2.0+f306e0e9"
 
 
 def create_metadata(folder: Path) -> None:

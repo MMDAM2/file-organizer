@@ -6,7 +6,7 @@ build-backend = "uv_build"
 
 [project]
 name = "tidyfiles"
-version = "1.2.0"
+version = "1.2.0+f306e0e9"
 description = "A file organizer that, well, organizes a folder"
 readme = "README.md"
 requires-python = ">=3.11"
@@ -14,10 +14,7 @@ authors = [
   { name = "MMDAM2", email = "218409334+MMDAM2@users.noreply.github.com" },
   { name = "havinaccount", email = "203082879+havinaccount@users.noreply.github.com" },
 ]
-dependencies = [
-    "platformdirs>=4.0",
-    "pyqt6>=6.12.1",
-]
+dependencies = ["platformdirs>=4.0", "pyqt6>=6.12.1"]
 
 [project.gui-scripts]
 tidyfiles = "tidyfiles.__main__:main"
@@ -27,6 +24,10 @@ line-length = 100
 
 [tool.pylint.messages_control]
 disable = ["fixme", "unused-argument"]
+
+[tool.pylint.main]
+ignore-paths = ["^src/tidyfiles/ui/.*$"]
+extension-pkg-allow-list = ["PyQt6.QtCore", "PyQt6.QtGui", "PyQt6.QtWidgets"]
 
 [dependency-groups]
 dev = ["pylint==4.0.7", "pytest>=9.1.1", "ruff==0.16.4", "pyinstaller>=6.0"]
