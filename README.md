@@ -1,10 +1,9 @@
-# `tidyfiles` *Dev Branch
+# `tidyfiles` *`dev` Branch
 
 > [!NOTE]
-> in This Branch (Dev) There are Changes That may not be True
+> Changes are subjected to change in the main branch
 >
-> Please use Release or preRelease or use main branch!
->
+> Use Release or preRelease for the stable version
 
 ## File Structure
 
